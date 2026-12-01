@@ -1,6 +1,8 @@
 {
-  "name": "Shopizer Admin (Node 12)",
+  "name": "intermission-shopizer-admin",
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  // Fixed Docker container name (only one instance can run at a time).
+  "runArgs": ["--name", "intermission-shopizer-admin"],
 
   "features": {
     // Node 12 matches the README ("Tested with node v12") and the `fibers` dependency,
@@ -15,9 +17,9 @@
 
   "mounts": [
     // node_modules on a volume: much faster than a macOS bind mount, keeps Linux binaries off the host
-    "source=shopizer-admin-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
+    "source=intermission-shopizer-admin-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
     // Keep the Claude Code login/settings across container rebuilds
-    "source=shopizer-admin-claude,target=/home/vscode/.claude,type=volume"
+    "source=intermission-shopizer-admin-claude,target=/home/vscode/.claude,type=volume"
   ],
 
   "containerEnv": {
